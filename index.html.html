@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velocità Motors · Carros deportivos</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f2;--surface:#fff;--ink:#14213d;--muted:#5b6475;--red:#c8102e;--line:#d3d8df;--hero:#14213d;--hero-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--surface:#1a2030;--ink:#eef0f4;--muted:#9aa4b8;--red:#ff4d63;--line:#2c3447;--hero:#0a0e17;--hero-ink:#fff}}
+:root[data-theme="dark"]{--bg:#10141c;--surface:#1a2030;--ink:#eef0f4;--muted:#9aa4b8;--red:#ff4d63;--line:#2c3447;--hero:#0a0e17;--hero-ink:#fff}
+*{box-sizing:border-box}html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Work Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 20px}
+.brand{font-family:"Archivo Black",sans-serif;font-size:20px;text-decoration:none;margin-right:auto}
+.brand b{color:var(--red);font-weight:400}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:500;font-size:15px}nav a:hover{color:var(--red)}
+button,.btn{font:600 15px "Work Sans",sans-serif;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;background:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+button.small{padding:5px 10px;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mode{display:flex;gap:6px;align-items:center;font-size:14px}
+.badge{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--line)}
+.badge.adm{background:var(--red);color:#fff}
+.hero{background:var(--hero);color:var(--hero-ink);padding:56px 20px 0;overflow:hidden}
+.wrap{max-width:1080px;margin:0 auto}
+.hero h1{font-size:clamp(40px,8vw,88px);max-width:12ch}
+.hero p{max-width:46ch;color:#c9d0de;font-size:18px;margin:18px 0 24px}
+.hero svg{display:block;width:min(100%,760px);margin:16px 0 0 auto;transform:translateY(6px)}
+section{padding:56px 20px}
+section h2{font-size:clamp(28px,4.5vw,42px);margin-bottom:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.prose{max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{aspect-ratio:5/3;background:linear-gradient(#dfe4ea,#f4f6f8);display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card .img{background:linear-gradient(#242c40,#1a2030)}}
+.card .img img,.card .img svg{width:100%;height:100%;object-fit:cover}
+.card .img svg{object-fit:contain;padding:10px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.price{font-family:"Archivo Black",sans-serif;font-size:22px;color:var(--red)}
+.stock{font-size:13px;font-weight:600}.stock.low{color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:28px}
+.panel h3{font-size:20px;margin-bottom:14px}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+input,textarea{font:400 15px "Work Sans",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.full{grid-column:1/-1}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+td input{width:96px}td img{width:56px;height:36px;object-fit:cover;border-radius:4px}
+.team .card{padding:18px}.team h3{font-size:20px}
+.info dt{font-weight:600}.info dd{margin:0 0 12px;color:var(--muted)}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:30;padding:20px;overflow:auto;transform:translateX(100%);transition:transform .25s}
+.drawer.open{transform:none}
+.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+footer{padding:28px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#inicio">Velocità <b>Motors</b></a>
+  <nav>
+    <a href="#nosotros">Quiénes somos</a><a href="#tienda">Tienda</a><a href="#info">Información</a><a href="#contacto">Contacto</a><a href="#equipo">Equipo</a>
+  </nav>
+  <div class="mode">
+    <span class="badge" id="modeBadge">Modo usuario</span>
+    <button class="ghost small" id="modeBtn">Entrar como administrador</button>
+    <button class="small" id="cartBtn">Carrito (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero"><div class="wrap">
+    <h1>Hechos para ir rápido.</h1>
+    <p>Carros deportivos nuevos y seminuevos, revisados uno por uno y listos para entregar. Elige el tuyo, compra en línea y recógelo en nuestra sala.</p>
+    <a class="btn" href="#tienda" style="text-decoration:none;display:inline-block">Ver catálogo</a>
+    <svg id="heroCar" viewBox="0 0 300 120" aria-hidden="true"></svg>
+  </div></div>
+
+  <section id="nosotros"><div class="wrap">
+    <h2>Quiénes somos</h2>
+    <div class="prose">
+      <p>Velocità Motors nació en 2019 en un garaje de Santo Domingo, cuando cuatro amigos que compartían la pasión por los autos deportivos decidieron convertir su afición en un negocio.</p>
+      <p>Empezamos importando un solo coupé y restaurándolo. Hoy seleccionamos cada vehículo con inspección mecánica completa, historial verificado y garantía por escrito.</p>
+      <p><strong>Misión:</strong> que conducir un deportivo sea una experiencia segura, transparente y emocionante.</p>
+    </div>
+  </div></section>
+
+  <section id="tienda" style="background:var(--bg)"><div class="wrap">
+    <h2>Tienda en línea</h2>
+    <div id="adminArea"></div>
+    <div class="grid" id="shop"></div>
+  </div></section>
+
+  <section id="info" style="background:var(--surface)"><div class="wrap">
+    <h2>Información del negocio</h2>
+    <dl class="info cols">
+      <div><dt>Horario</dt><dd>Lunes a viernes, 9:00 a. m. – 6:00 p. m.<br>Sábados, 9:00 a. m. – 2:00 p. m.</dd></div>
+      <div><dt>Dirección</dt><dd>Av. Independencia #123, Santo Domingo, República Dominicana</dd></div>
+      <div><dt>Servicios</dt><dd>Venta, financiamiento, garantía de 12 meses y entrega a domicilio.</dd></div>
+      <div><dt>Formas de pago</dt><dd>Transferencia, tarjeta y financiamiento bancario.</dd></div>
+    </dl>
+  </div></section>
+
+  <section id="contacto"><div class="wrap">
+    <h2>Contacto</h2>
+    <div class="cols">
+      <div>
+        <p>¿Quieres una prueba de manejo o más detalles de un carro? Escríbenos o llámanos.</p>
+        <p><strong>Teléfono:</strong> (809) 555-0123<br><strong>WhatsApp:</strong> (809) 555-0124<br><strong>Correo:</strong> ventas@velocitamotors.example</p>
+      </div>
+      <form class="panel f" id="contactForm" style="margin:0">
+        <label>Nombre<input required name="n"></label>
+        <label>Correo<input required type="email" name="e"></label>
+        <label class="full">Mensaje<textarea required rows="4" name="m"></textarea></label>
+        <div class="full"><button type="submit">Enviar mensaje</button></div>
+      </form>
+    </div>
+  </div></section>
+
+  <section id="equipo" style="background:var(--surface)"><div class="wrap team">
+    <h2>Nuestro equipo</h2>
+    <div class="grid">
+      <div class="card"><h3>David C</h3><p>Historia y «Quiénes somos», y diseño visual de la página.</p></div>
+      <div class="card"><h3>Addam</h3><p>Catálogo de productos: descripciones, precios y cantidades.</p></div>
+      <div class="card"><h3>Victor</h3><p>Modo administrador: agregar, editar y eliminar productos e imágenes.</p></div>
+      <div class="card"><h3>Ian</h3><p>Contacto, información del negocio y carrito de compras.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer>© 2026 Velocità Motors · Proyecto escolar realizado por David C, Addam, Victor e Ian<br>Precios y datos técnicos aproximados; imágenes ilustrativas. Las marcas pertenecen a sus respectivos dueños.</footer>
+
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <h3 style="font-size:22px;margin-bottom:12px">Tu carrito</h3>
+  <div id="cartItems"></div>
+  <p class="price" id="cartTotal"></p>
+  <div style="display:flex;gap:8px"><button id="buyBtn">Comprar ahora</button><button class="ghost" id="closeCart">Cerrar</button></div>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+const KEY='velocita_productos_v2', PIN='1234';
+const money=n=>'US$ '+Number(n).toLocaleString('es-DO');
+function carSVG(c){return `<svg viewBox="0 0 300 120"><ellipse cx="150" cy="104" rx="130" ry="6" fill="#000" opacity=".15"/><path d="M18 88 Q20 72 50 68 L96 63 Q122 38 162 36 Q208 36 228 60 L264 66 Q288 70 286 90 L286 94 L18 94Z" fill="${c}"/><path d="M110 62 Q130 44 162 44 Q196 44 212 61Z" fill="#cfe3f2" opacity=".9"/><circle cx="82" cy="94" r="18" fill="#111"/><circle cx="82" cy="94" r="8" fill="#aab"/><circle cx="226" cy="94" r="18" fill="#111"/><circle cx="226" cy="94" r="8" fill="#aab"/><rect x="270" y="74" width="14" height="5" rx="2" fill="#ffd54a"/></svg>`}
+document.getElementById('heroCar').innerHTML=carSVG('#c8102e');
+const DEF=[
+{id:1,nombre:'Ferrari 296 GTB',desc:'Motor V6 híbrido de 819 hp, tracción trasera. De 0 a 100 km/h en 2,9 segundos.',precio:322000,cant:2,color:'#c8102e'},
+{id:2,nombre:'Lamborghini Temerario',desc:'V8 biturbo híbrido de 907 hp, motor central. Superdeportivo para uso diario y pista.',precio:344000,cant:1,color:'#f2c200'},
+{id:3,nombre:'Porsche 911 GT3',desc:'Motor bóxer atmosférico de 4,0 L y 502 hp, caja PDK. Hecho para circuito.',precio:223000,cant:2,color:'#8a9099'},
+{id:4,nombre:'McLaren 750S',desc:'V8 biturbo de 740 hp, chasis de fibra de carbono. De 0 a 100 km/h en 2,8 segundos.',precio:325000,cant:1,color:'#ff7a00'},
+{id:5,nombre:'Aston Martin Vantage',desc:'V8 biturbo de 665 hp con interior artesanal en cuero. Gran turismo de lujo.',precio:195000,cant:2,color:'#0b5d3b'},
+{id:6,nombre:'Chevrolet Corvette Stingray',desc:'V8 de 6,2 L y 490 hp con motor central. El deportivo americano más accesible.',precio:70000,cant:4,color:'#1f6feb'},
+{id:7,nombre:'Nissan GT-R',desc:'V6 biturbo de 565 hp con tracción integral. Leyenda japonesa de las pistas.',precio:120000,cant:3,color:'#e5e7eb'},
+{id:8,nombre:'Ford Mustang GT',desc:'V8 Coyote de 5,0 L y 480 hp, caja manual o automática de 10 velocidades.',precio:45000,cant:5,color:'#2b2f3a'}];
+let P,cart={},admin=false;
+function load(){try{const s=localStorage.getItem(KEY);P=s?JSON.parse(s):DEF.map(x=>({...x}))}catch(e){P=DEF.map(x=>({...x}))}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){toast('No se pudo guardar: la imagen es muy pesada.')}}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
+const imgOf=p=>p.img?`<img src="${p.img}" alt="${esc(p.nombre)}">`:carSVG(p.color||'#c8102e');
+
+function renderShop(){
+  const el=document.getElementById('shop');
+  if(!P.length){el.innerHTML='<p>No hay productos todavía.'+(admin?' Agrega el primero arriba.':' Vuelve pronto.')+'</p>';return}
+  el.innerHTML=P.map(p=>`<article class="card"><div class="img">${imgOf(p)}</div><div class="body">
+    <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
+    <span class="stock ${p.cant<=2?'low':''}">${p.cant>0?`Disponibles: ${p.cant}`:'Agotado'}</span>
+    <div class="row"><span class="price">${money(p.precio)}</span>
+    <button data-add="${p.id}" ${p.cant<1?'disabled':''}>Agregar</button></div></div></article>`).join('');
+}
+function renderAdmin(){
+  const a=document.getElementById('adminArea');
+  if(!admin){a.innerHTML='';return}
+  a.innerHTML=`<div class="panel"><h3>Panel de administrador</h3>
+  <form class="f" id="addForm">
+    <label>Nombre<input required name="nombre"></label>
+    <label>Precio (US$)<input required type="number" min="0" step="0.01" name="precio"></label>
+    <label>Cantidad<input required type="number" min="0" step="1" name="cant"></label>
+    <label>Imagen<input type="file" accept="image/*" name="img"></label>
+    <label class="full">Descripción<textarea required rows="2" name="desc"></textarea></label>
+    <div class="full"><button type="submit">Agregar producto</button></div>
+  </form></div>
+  <div class="panel"><h3>Inventario</h3><div class="tbl"><table>
+  <thead><tr><th>Imagen</th><th>Producto</th><th>Precio (US$)</th><th>Cantidad</th><th>Acciones</th></tr></thead>
+  <tbody>${P.map(p=>`<tr><td>${p.img?`<img src="${p.img}" alt="">`:'—'}</td><td>${esc(p.nombre)}</td>
+  <td><input type="number" min="0" step="0.01" value="${p.precio}" data-f="precio" data-id="${p.id}" aria-label="Precio"></td>
+  <td><input type="number" min="0" step="1" value="${p.cant}" data-f="cant" data-id="${p.id}" aria-label="Cantidad"></td>
+  <td><label class="small" style="display:inline-flex;flex-direction:row;cursor:pointer"><span class="btn small ghost" style="border:1.5px solid var(--ink);color:var(--ink);background:transparent">Cambiar imagen</span><input type="file" accept="image/*" data-img="${p.id}" style="display:none"></label>
+  <button class="small" data-del="${p.id}">Eliminar</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function render(){renderAdmin();renderShop();renderCart()}
+function resize(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const m=640,k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.75))};i.src=r.result};r.readAsDataURL(file)})}
+
+document.addEventListener('submit',async e=>{
+  if(e.target.id==='addForm'){e.preventDefault();const f=e.target,d=new FormData(f);let img='';
+    const file=d.get('img');if(file&&file.size){try{img=await resize(file)}catch(x){toast('No se pudo leer la imagen.')}}
+    P.push({id:Date.now(),nombre:d.get('nombre').trim(),desc:d.get('desc').trim(),precio:+d.get('precio'),cant:Math.max(0,parseInt(d.get('cant'))||0),img,color:'#c8102e'});
+    save();render();toast('Producto agregado.')}
+  if(e.target.id==='contactForm'){e.preventDefault();e.target.reset();toast('Mensaje enviado. Te responderemos pronto.')}
+});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.dataset.f){const p=P.find(x=>x.id==t.dataset.id);p[t.dataset.f]=t.dataset.f==='cant'?Math.max(0,parseInt(t.value)||0):Math.max(0,+t.value||0);save();renderShop();toast('Cambios guardados.')}
+  if(t.dataset.img&&t.files[0]){try{const p=P.find(x=>x.id==t.dataset.img);p.img=await resize(t.files[0]);save();render();toast('Imagen actualizada.')}catch(x){toast('No se pudo leer la imagen.')}}
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.add){const p=P.find(x=>x.id==t.dataset.add);if((cart[p.id]||0)>=p.cant){toast('No hay más unidades disponibles.');return}cart[p.id]=(cart[p.id]||0)+1;renderCart();toast('Agregado al carrito.')}
+  if(t.dataset.del){const p=P.find(x=>x.id==t.dataset.del);if(confirm('¿Eliminar «'+p.nombre+'»?')){P=P.filter(x=>x.id!=p.id);delete cart[p.id];save();render()}}
+  if(t.dataset.rm){delete cart[t.dataset.rm];renderCart()}
+});
+function renderCart(){
+  const ids=Object.keys(cart).filter(id=>P.find(p=>p.id==id));let tot=0,n=0;
+  document.getElementById('cartItems').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id),q=cart[id];tot+=p.precio*q;n+=q;return `<div class="line"><span>${esc(p.nombre)} × ${q}</span><span>${money(p.precio*q)} <button class="small ghost" data-rm="${id}" aria-label="Quitar">✕</button></span></div>`}).join(''):'<p>Tu carrito está vacío. Agrega un carro del catálogo.</p>';
+  document.getElementById('cartTotal').textContent=ids.length?'Total: '+money(tot):'';
+  document.getElementById('cartCount').textContent=n;
+  document.getElementById('buyBtn').disabled=!ids.length;
+}
+document.getElementById('cartBtn').onclick=()=>document.getElementById('drawer').classList.add('open');
+document.getElementById('closeCart').onclick=()=>document.getElementById('drawer').classList.remove('open');
+document.getElementById('buyBtn').onclick=()=>{
+  Object.keys(cart).forEach(id=>{const p=P.find(x=>x.id==id);if(p)p.cant=Math.max(0,p.cant-cart[id])});
+  cart={};save();render();document.getElementById('drawer').classList.remove('open');toast('¡Compra realizada! Te contactaremos para la entrega.')};
+document.getElementById('modeBtn').onclick=()=>{
+  if(!admin){const v=prompt('Contraseña de administrador (por defecto: 1234)');if(v===null)return;if(v!==PIN){toast('Contraseña incorrecta.');return}admin=true}
+  else admin=false;
+  document.getElementById('modeBadge').textContent=admin?'Modo administrador':'Modo usuario';
+  document.getElementById('modeBadge').classList.toggle('adm',admin);
+  document.getElementById('modeBtn').textContent=admin?'Volver a modo usuario':'Entrar como administrador';
+  render()};
+load();render();
+</script>
+</body>
+</html>
